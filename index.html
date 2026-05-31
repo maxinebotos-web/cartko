@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CartKo — Fashion & Clothing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── ANNOUNCEMENT BAR ── -->
+  <div class="announce-bar">
+    <span>🚚 Free shipping on orders over ₱999</span>
+    <span class="sep">|</span>
+    <span>✨ New arrivals every Friday</span>
+    <span class="sep">|</span>
+    <span>🎁 Use code <strong>CARTKO10</strong> for 10% off</span>
+  </div>
+
+  <!-- ── NAVBAR ── -->
+  <header class="navbar" id="navbar">
+    <div class="nav-left">
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#" onclick="filterCategory('all')">All</a>
+        <a href="#" onclick="filterCategory('women')">Women</a>
+        <a href="#" onclick="filterCategory('men')">Men</a>
+        <a href="#" onclick="filterCategory('accessories')">Accessories</a>
+        <a href="#" onclick="filterCategory('sale')">Sale 🔥</a>
+      </nav>
+    </div>
+    <a class="logo" href="#">Cart<span>Ko</span></a>
+    <div class="nav-right">
+      <button class="icon-btn" onclick="toggleSearch()" title="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button class="icon-btn" onclick="toggleWishlist()" title="Wishlist">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span class="badge" id="wishBadge">0</span>
+      </button>
+      <button class="icon-btn cart-icon" onclick="toggleCart()" title="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── SEARCH BAR ── -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search for styles, brands, items…" oninput="handleSearch()" />
+      <button onclick="toggleSearch()">✕</button>
+    </div>
+  </div>
+
+  <!-- ── HERO ── -->
+  <section class="hero" id="home">
+    <div class="hero-slides">
+      <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1600&q=80')">
+        <div class="hero-content">
+          <p class="hero-sub">New Collection 2025</p>
+          <h1>Wear Your<br/><em>Story</em></h1>
+          <p class="hero-desc">Discover pieces that move with you — curated fashion for every occasion.</p>
+          <div class="hero-btns">
+            <button class="btn-primary" onclick="scrollToShop()">Shop Now</button>
+            <button class="btn-ghost" onclick="filterCategory('sale')">View Sale</button>
+          </div>
+        </div>
+      </div>
+      <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600&q=80')">
+        <div class="hero-content">
+          <p class="hero-sub">Women's Edit</p>
+          <h1>Effortless<br/><em>Elegance</em></h1>
+          <p class="hero-desc">From casual to couture — your wardrobe, elevated.</p>
+          <div class="hero-btns">
+            <button class="btn-primary" onclick="filterCategory('women');scrollToShop()">Shop Women</button>
+          </div>
+        </div>
+      </div>
+      <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1617137968427-85924c800a22?w=1600&q=80')">
+        <div class="hero-content">
+          <p class="hero-sub">Men's Collection</p>
+          <h1>Sharp.<br/><em>Modern.</em></h1>
+          <p class="hero-desc">Clean cuts, bold statements — the man's guide to style.</p>
+          <div class="hero-btns">
+            <button class="btn-primary" onclick="filterCategory('men');scrollToShop()">Shop Men</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-dots" id="heroDots"></div>
+    <button class="hero-arrow left" onclick="changeSlide(-1)">&#8592;</button>
+    <button class="hero-arrow right" onclick="changeSlide(1)">&#8594;</button>
+  </section>
+
+  <!-- ── CATEGORY PILLS ── -->
+  <section class="cat-strip">
+    <button class="cat-pill active" onclick="filterCategory('all',this)">All Items</button>
+    <button class="cat-pill" onclick="filterCategory('women',this)">Women</button>
+    <button class="cat-pill" onclick="filterCategory('men',this)">Men</button>
+    <button class="cat-pill" onclick="filterCategory('accessories',this)">Accessories</button>
+    <button class="cat-pill sale-pill" onclick="filterCategory('sale',this)">Sale 🔥</button>
+  </section>
+
+  <!-- ── SORT + RESULTS ── -->
+  <section class="shop-controls" id="shop">
+    <p class="results-count" id="resultsCount">Showing 16 items</p>
+    <div class="sort-wrap">
+      <label>Sort by</label>
+      <select id="sortSelect" onchange="sortProducts()">
+        <option value="default">Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="name-asc">Name: A–Z</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- ── PRODUCT GRID ── -->
+  <section class="product-grid" id="productGrid"></section>
+
+  <!-- ── NEWSLETTER ── -->
+  <section class="newsletter">
+    <div class="newsletter-inner">
+      <h2>Get First Access</h2>
+      <p>New drops, exclusive deals, and style guides — straight to your inbox.</p>
+      <form class="nl-form" onsubmit="subscribeNewsletter(event)">
+        <input type="email" placeholder="Your email address" required />
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="nl-note" id="nlMsg"></p>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">Cart<span>Ko</span></div>
+        <p>Your go-to destination for affordable, trend-forward fashion in the Philippines.</p>
+        <div class="socials">
+          <a href="#">FB</a><a href="#">IG</a><a href="#">TT</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="#">Women</a><a href="#">Men</a><a href="#">Accessories</a><a href="#">Sale</a>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <a href="#">FAQs</a><a href="#">Shipping Info</a><a href="#">Returns</a><a href="#">Size Guide</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About Us</a><a href="#">Careers</a><a href="#">Press</a><a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 CartKo. All rights reserved.</p>
+      <p>Made with ❤️ in the Philippines</p>
+    </div>
+  </footer>
+
+  <!-- ── CART DRAWER ── -->
+  <div class="overlay" id="overlay" onclick="closeAll()"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h3>Your Cart</h3>
+      <button onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter"></div>
+  </aside>
+
+  <!-- ── WISHLIST DRAWER ── -->
+  <aside class="cart-drawer wishlist-drawer" id="wishDrawer">
+    <div class="drawer-header">
+      <h3>Wishlist</h3>
+      <button onclick="toggleWishlist()">✕</button>
+    </div>
+    <div class="cart-items" id="wishItems"></div>
+  </aside>
+
+  <!-- ── PRODUCT MODAL ── -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+  <div class="product-modal" id="productModal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+
+  <!-- ── TOAST ── -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
